@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-inacap: #E30513;
+  --color-inacap-dark: #b0020e;
+  --color-gold: #FFD100;
+  --color-celeste: #00A8E8;
+  --color-ink: #1a2b3c;
+  --font-sans: "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-inacap px-6 py-3 font-bold text-white shadow-[0_4px_0_#9e030e] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 font-bold text-ink transition hover:bg-ink hover:text-white;
+}
+.input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 outline-none transition focus:border-celeste focus:ring-2 focus:ring-celeste/30;
+}
+.input-error {
+  @apply border-inacap focus:border-inacap focus:ring-inacap/30;
+}
+.card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+}
