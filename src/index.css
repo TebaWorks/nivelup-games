@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
 @theme {
+  /* Paleta institucional INACAP (acentos) */
   --color-inacap: #E30513;
   --color-inacap-dark: #b0020e;
   --color-gold: #FFD100;
   --color-celeste: #00A8E8;
-  --color-ink: #1a2b3c;
+
+  /* Tema oscuro estilo "The Repo" */
+  --color-ink: #ececec;        /* texto principal */
+  --color-base: #1f1f1f;       /* fondo de página */
+  --color-panel: #2b2b2b;      /* tarjetas */
+  --color-panel-2: #353535;    /* controles */
+  --color-repo: #5b3462;       /* header morado */
+  --color-repo-line: #b06ab3;
+  --color-accent: #e8913a;     /* naranja de pestañas y badges */
+
+  /* Grises invertidos para fondo oscuro (las clases slate-* existentes se adaptan solas) */
+  --color-slate-50: #1f1f1f;
+  --color-slate-100: #262626;
+  --color-slate-200: #3a3a3a;
+  --color-slate-300: #4a4a4a;
+  --color-slate-400: #8a8a8a;
+  --color-slate-500: #a3a3a3;
+  --color-slate-600: #c7c7c7;
+
+  /* Verde y naranja más claros para que se lean sobre fondo oscuro */
+  --color-green-700: #4ade80;
+  --color-orange-600: #fb923c;
+
   --font-sans: "Segoe UI", Roboto, system-ui, sans-serif;
 }
 
+body { color-scheme: dark; }
+
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-inacap px-6 py-3 font-bold text-white shadow-[0_4px_0_#9e030e] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-inacap px-6 py-3 font-bold text-white shadow-[0_4px_0_#7a010a] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
 }
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 font-bold text-ink transition hover:bg-ink hover:text-white;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-panel-2 px-6 py-3 font-bold text-ink transition hover:border-accent;
 }
 .input {
-  @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 outline-none transition focus:border-celeste focus:ring-2 focus:ring-celeste/30;
+  @apply w-full rounded-lg border border-slate-200 bg-[#232323] px-4 py-2.5 text-ink outline-none transition placeholder:text-slate-400 focus:border-accent focus:ring-2 focus:ring-accent/30;
 }
 .input-error {
   @apply border-inacap focus:border-inacap focus:ring-inacap/30;
 }
 .card {
-  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  @apply rounded-xl border border-white/5 bg-panel shadow-lg shadow-black/30;
+}
+.pill {
+  @apply inline-block rounded-md px-2.5 py-0.5 text-sm font-semibold;
 }

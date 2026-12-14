@@ -41,7 +41,7 @@ export default function Confirmation() {
         <p className="text-sm text-slate-500">Pago: {order.method} · Estado: <b>{order.status}</b></p>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="card overflow-hidden">
         <div className="flex items-center gap-2 bg-slate-100 px-4 py-2 text-xs text-slate-600">
           📧 Correo enviado a <b>{order.customer.email}</b>
         </div>

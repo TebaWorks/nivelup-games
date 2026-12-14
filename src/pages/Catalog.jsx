@@ -14,25 +14,30 @@ export default function Catalog() {
   }
 
   const list = PRODUCTS.filter((p) => (!cat || p.category === cat) && (!plat || p.platform === plat))
-  const chip = (active) => `rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition ${active ? 'border-inacap bg-inacap text-white' : 'border-slate-300 bg-white hover:border-inacap'}`
+  const filterBtn = (active) =>
+    `rounded-md px-4 py-2 text-sm font-bold uppercase tracking-wide transition ${active ? 'bg-inacap text-white' : 'bg-panel-2 text-white/85 hover:bg-[#404040]'}`
+  const tab = (active) =>
+    `-mb-px border-t-2 px-5 py-2 text-sm font-black uppercase tracking-wide ${active ? 'rounded-t-md border-accent bg-panel text-white' : 'border-transparent text-slate-500 hover:text-white'}`
 
   return (
     <div>
-      <h1 className="text-3xl font-extrabold">Catálogo</h1>
-      <div className="mt-4 space-y-3">
-        <div className="flex flex-wrap gap-2">
-          <button className={chip(!cat)} onClick={() => update('cat', '')}>Todo</button>
-          {CATEGORIES.map((c) => <button key={c} className={chip(cat === c)} onClick={() => update('cat', c)}>{c}</button>)}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-slate-500">Mi consola:</span>
-          <button className={chip(!plat)} onClick={() => update('plat', '')}>Todas</button>
-          {PLATFORMS.map((p) => <button key={p} className={chip(plat === p)} onClick={() => update('plat', p)}>{p}</button>)}
-        </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-sm font-bold uppercase text-slate-500">Consola</span>
+        <button className={filterBtn(!plat)} onClick={() => update('plat', '')}>Todas</button>
+        {PLATFORMS.map((p) => <button key={p} className={filterBtn(plat === p)} onClick={() => update('plat', p)}>{p}</button>)}
       </div>
-      <p className="my-4 text-sm text-slate-500">{list.length} producto(s)</p>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {list.map((p) => <ProductCard key={p.id} product={p} />)}
+
+      <p className="my-5 text-sm font-black uppercase tracking-widest text-white">{list.length} productos</p>
+
+      <div className="flex flex-wrap gap-1 border-b border-white/10">
+        <button className={tab(!cat)} onClick={() => update('cat', '')}>Todo</button>
+        {CATEGORIES.map((c) => <button key={c} className={tab(cat === c)} onClick={() => update('cat', c)}>{c}</button>)}
+      </div>
+
+      <div className="rounded-b-xl border border-t-0 border-white/10 p-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {list.map((p) => <ProductCard key={p.id} product={p} />)}
+        </div>
       </div>
     </div>
   )
