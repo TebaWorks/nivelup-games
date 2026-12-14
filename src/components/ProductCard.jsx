@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useStore } from '../lib/store.jsx'
 import { clp, imgSrc } from '../lib/utils.js'
 import { REVIEWS } from '../lib/data.js'
+import { useState } from 'react'
 
 // Franja de color por consola (como la de The Repo)
 export const PLATFORM_COLOR = { PlayStation: 'bg-[#0070d1]', Nintendo: 'bg-[#e60012]', Xbox: 'bg-[#107c10]' }
@@ -12,8 +13,11 @@ const CATEGORY_PILL = {
 }
 
 export function ProductImage({ product, className = '' }) {
-  return product.img ? (
-    <img src={imgSrc(product.img)} alt={product.name} className={`h-full w-full object-cover ${className}`} />
+  const [failed, setFailed] = useState(false)
+  const file = product.img || `${product.id}.jpg`
+
+  return !failed ? (
+    <img src={imgSrc(file)} alt={product.name} onError={() => setFailed(true)} className={`h-full w-full object-cover ${className}`} />
   ) : (
     <div className={`grid h-full w-full place-items-center bg-gradient-to-br from-[#3a3a3a] to-[#242424] text-6xl ${className}`}>{product.emoji}</div>
   )

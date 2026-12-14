@@ -52,3 +52,18 @@ body { color-scheme: dark; }
 .pill {
   @apply inline-block rounded-md px-2.5 py-0.5 text-sm font-semibold;
 }
+
+/* Banner del inicio: imagen que se desplaza lento de arriba hacia abajo y se funde en semicírculo */
+@keyframes hero-pan {
+  0%, 100% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+}
+.hero-art {
+  background-size: cover;
+  animation: hero-pan 18s ease-in-out infinite;
+  -webkit-mask-image: radial-gradient(circle at 65% 50%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(circle at 65% 50%, #000 30%, transparent 85%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art { animation: none; background-position: 50% 50%; }
+}
